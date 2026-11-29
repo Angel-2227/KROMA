@@ -1,7 +1,9 @@
-import { useRef, useState } from 'react'
+import { createContext, useContext, useRef, useState } from 'react'
 import { ArrowUp, ArrowDown, Trash2, Upload, X, Plus } from 'lucide-react'
 import { subir } from './api'
-import { esVideo, medioSeguro } from '../contenido/util'
+import { esVideo, medioSeguro, esDrive, idDrive } from '../contenido/util'
+
+export const AjustesAdmin = createContext({ r2: false })
 
 export function Texto({ etiqueta, valor, onChange, area, ayuda, placeholder }) {
   const comun = { value: valor ?? '', placeholder, onChange: (e) => onChange(e.target.value) }
@@ -35,10 +37,22 @@ export function Casilla({ etiqueta, valor, onChange }) {
 }
 
 export function Medio({ etiqueta, valor, onChange, aceptar = 'image/*,video/*', ayuda }) {
+  const { r2 } = useContext(AjustesAdmin)
   const entrada = useRef(null)
   const [progreso, setProgreso] = useState(null)
   const [error, setError] = useState('')
   const url = medioSeguro(valor)
+  const esDriveTok = typeof valor === 'string' && /^drive-(img|video):/.test(valor)
+  const mixto = aceptar.includes('image') && aceptar.includes('video')
+
+  function cambiar(txt) {
+    const t = txt.trim()
+    if (esDrive(t)) {
+      const id = idDrive(t)
+      if (id) return onChange(`drive-${aceptar === 'video/*' ? 'video' : 'img'}:${id}`)
+    }
+    onChange(txt || null)
+  }
 
   async function elegir(e) {
     const f = e.target.files?.[0]
@@ -56,27 +70,40 @@ export function Medio({ etiqueta, valor, onChange, aceptar = 'image/*,video/*', 
     }
   }
 
+  const miniatura = !url ? null : url.startsWith('drive-img:') ? (
+    <img src={`https://drive.google.com/thumbnail?id=${url.slice(10)}&sz=w200`} alt="" referrerPolicy="no-referrer" />
+  ) : url.startsWith('drive-video:') ? <small>Video de Drive</small> : url.startsWith('youtube:') ? <small>YouTube</small> : esVideo(url) ? (
+    <video src={url} muted playsInline preload="metadata" />
+  ) : <img src={url} alt="" />
+
   return (
     <div className="adm-campo">
       <span>{etiqueta}</span>
       <div className="adm-medio">
-        {url && (
-          <div className="adm-miniatura">
-            {url.startsWith('youtube:') ? <small>YouTube</small> : esVideo(url) ? <video src={url} muted playsInline preload="metadata" /> : <img src={url} alt="" />}
-          </div>
-        )}
+        {miniatura && <div className="adm-miniatura">{miniatura}</div>}
         <div className="adm-medio-ctrl">
-          <input type="text" value={valor ?? ''} placeholder="/media/… o https://…" onChange={(e) => onChange(e.target.value || null)} />
+          <input type="text" value={valor ?? ''} placeholder="Pega aquí el enlace de Google Drive (o https://…)" onChange={(e) => cambiar(e.target.value)} />
+          {esDriveTok && mixto && (
+            <label className="adm-campo">
+              <span>El archivo de Drive es…</span>
+              <select value={valor.startsWith('drive-video') ? 'video' : 'img'} onChange={(e) => onChange(`drive-${e.target.value}:${idDrive(valor)}`)}>
+                <option value="img">Una imagen</option>
+                <option value="video">Un video</option>
+              </select>
+            </label>
+          )}
           <div className="adm-fila">
-            <button type="button" className="adm-btn" onClick={() => entrada.current?.click()} disabled={progreso !== null}>
-              <Upload size={16} /> {progreso !== null ? `Subiendo ${progreso}%` : 'Subir archivo'}
-            </button>
+            {r2 && (
+              <button type="button" className="adm-btn" onClick={() => entrada.current?.click()} disabled={progreso !== null}>
+                <Upload size={16} /> {progreso !== null ? `Subiendo ${progreso}%` : 'Subir archivo'}
+              </button>
+            )}
             {valor && <button type="button" className="adm-btn adm-btn-suave" onClick={() => onChange(null)}><X size={16} /> Quitar</button>}
           </div>
           <input ref={entrada} type="file" accept={aceptar} hidden onChange={elegir} />
           {progreso !== null && <div className="adm-barra"><i style={{ width: `${progreso}%` }} /></div>}
           {error && <p className="adm-error" role="alert">{error}</p>}
-          {ayuda && <small>{ayuda}</small>}
+          <small>{ayuda || 'En Drive: Compartir → Acceso general → «Cualquier persona con el enlace» (Lector). Copia el enlace y pégalo aquí.'}</small>
         </div>
       </div>
     </div>

@@ -4,7 +4,7 @@ import { useContenido } from '../contenido/ContenidoContext'
 import { DEFAULTS, NOMBRES_SECCION } from '../contenido/defaults'
 import { fusionar, setIn, esVideo } from '../contenido/util'
 import { api } from './api'
-import { Texto, Selector, Casilla, Medio, Lista } from './campos'
+import { Texto, Selector, Casilla, Medio, Lista, AjustesAdmin } from './campos'
 import './admin.css'
 
 const uid = () => Math.random().toString(36).slice(2, 8)
@@ -210,19 +210,21 @@ function ProductosTab({ c, up }) {
 function VideosTab({ c, up }) {
   return (
     <>
-      <p className="adm-ayuda">Estos videos salen en el apartado «{c.textos.videos.titulo}». Para poner un video en otro apartado (inicio, nosotros, un evento, un producto o una sección libre) usa «Fotos y video de apartados» o el campo de imagen de ese elemento: acepta video.</p>
-      <Lista items={c.videos} onChange={(v) => up(['videos'], v)} nuevo={() => ({ id: uid(), titulo: 'Nuevo video', detalle: '', tipo: 'mp4', src: null, poster: null, color: 'magenta' })} titulo={(v) => v.titulo || '(sin título)'} agregar="Añadir video">
+      <p className="adm-ayuda">Estos videos salen en el apartado «{c.textos.videos.titulo}». Para poner un video en otro apartado (inicio, nosotros, un evento, un producto o una sección libre) usa «Fotos y video de apartados» o el campo de imagen de ese elemento: también acepta video de Drive.</p>
+      <Lista items={c.videos} onChange={(v) => up(['videos'], v)} nuevo={() => ({ id: uid(), titulo: 'Nuevo video', detalle: '', tipo: 'drive', src: null, poster: null, color: 'magenta' })} titulo={(v) => v.titulo || '(sin título)'} agregar="Añadir video">
         {(v, set) => (
           <>
             <Texto etiqueta="Título" valor={v.titulo} onChange={(x) => set('titulo', x)} />
             <Texto etiqueta="Descripción" valor={v.detalle} onChange={(x) => set('detalle', x)} />
             <Selector etiqueta="Color de fondo" valor={v.color} onChange={(x) => set('color', x)} opciones={COLORES} />
-            <Selector etiqueta="Origen del video" valor={v.tipo || 'mp4'} onChange={(x) => set('tipo', x)} opciones={[['mp4', 'Archivo (subir MP4)'], ['youtube', 'YouTube (enlace o id)']]} />
-            {v.tipo === 'youtube' ? (
-              <Texto etiqueta="Enlace o id de YouTube" valor={v.src} onChange={(x) => set('src', x)} placeholder="https://youtu.be/…" />
-            ) : (
+            <Selector etiqueta="Dónde está el video" valor={v.tipo || 'drive'} onChange={(x) => set('tipo', x)} opciones={[['drive', 'Google Drive (enlace)'], ['youtube', 'YouTube (enlace o id)'], ['mp4', 'Enlace directo a un MP4']]} />
+            {(v.tipo || 'drive') === 'drive' && (
+              <Texto etiqueta="Enlace de Google Drive" valor={v.src} onChange={(x) => set('src', x)} placeholder="https://drive.google.com/file/d/…/view" ayuda="En Drive: Compartir → Acceso general → «Cualquier persona con el enlace» (Lector)." />
+            )}
+            {v.tipo === 'youtube' && <Texto etiqueta="Enlace o id de YouTube" valor={v.src} onChange={(x) => set('src', x)} placeholder="https://youtu.be/…" />}
+            {v.tipo === 'mp4' && (
               <>
-                <Medio etiqueta="Archivo de video" valor={v.src} onChange={(x) => set('src', x)} aceptar="video/*" ayuda="Hasta 95 MB. Mejor MP4 vertical (H.264)." />
+                <Medio etiqueta="Video (enlace https o subida)" valor={v.src} onChange={(x) => set('src', x)} aceptar="video/*" ayuda="Debe ser un enlace directo a un archivo de video." />
                 <Medio etiqueta="Imagen de portada (opcional)" valor={v.poster} onChange={(x) => set('poster', x)} aceptar="image/*" />
               </>
             )}
@@ -236,7 +238,7 @@ function VideosTab({ c, up }) {
 function Apartados({ c, up }) {
   return (
     <>
-      <p className="adm-ayuda">Reemplazan los dibujos. Puedes subir una foto o un video corto (se reproduce en bucle y sin sonido).</p>
+      <p className="adm-ayuda">Reemplazan los dibujos. Pega un enlace de Google Drive (imagen o video). Los videos de Drive se muestran con su propio reproductor.</p>
       <Medio etiqueta="Inicio (dentro del arco)" valor={c.config.imagenes?.hero} onChange={(v) => up(['config', 'imagenes', 'hero'], v)} />
       <Medio etiqueta="Nosotros (foto de la tarjeta)" valor={c.config.imagenes?.nosotros} onChange={(v) => up(['config', 'imagenes', 'nosotros'], v)} />
     </>
@@ -363,7 +365,9 @@ export default function Admin() {
   }
 
   const props = { c, up }
+  const tabs = sesion.r2 ? TABS : TABS.filter(([id]) => id !== 'medios')
   return (
+    <AjustesAdmin.Provider value={{ r2: !!sesion.r2 }}>
     <div className="adm" role="dialog" aria-modal="true" aria-label="Panel de administración">
       <header className="adm-barra-sup">
         <div><strong>Panel Kroma</strong><small>Sesión de {sesion.usuario}</small></div>
@@ -376,7 +380,7 @@ export default function Admin() {
       </header>
       <p className="adm-estado" role="status" aria-live="polite">{estado || (sucio ? 'Cambios sin publicar' : '')}</p>
       <nav className="adm-tabs" aria-label="Apartados del panel">
-        {TABS.map(([id, t]) => (
+        {tabs.map(([id, t]) => (
           <button key={id} type="button" aria-current={tab === id} onClick={() => setTab(id)}>{t}</button>
         ))}
       </nav>
@@ -392,5 +396,6 @@ export default function Admin() {
         {tab === 'medios' && <Medios />}
       </div>
     </div>
+    </AjustesAdmin.Provider>
   )
 }

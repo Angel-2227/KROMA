@@ -19,7 +19,12 @@ export function setIn(obj, ruta, valor) {
 // Solo https, rutas del propio sitio, anclas y mailto.
 export const seguro = (url) => (typeof url === 'string' && /^(https?:\/\/|\/(?!\/)|#|mailto:)/i.test(url.trim()) ? url.trim() : '#')
 export const esExterno = (url) => /^https?:\/\//i.test(url || '')
-export const medioSeguro = (src) =>
+export const medioSeguro = (src) => {
+  if (typeof src !== 'string') return null
+  const t = src.trim()
+  if (/^(https:\/\/|\/(?!\/)|youtube:)/i.test(t) || /^drive-(img|video):[\w-]{10,}$/.test(t)) return t
+  return null
+}
   typeof src === 'string' && /^(https:\/\/|\/(?!\/)|youtube:)/i.test(src.trim()) ? src.trim() : null
 export const esVideo = (src) => /\.(mp4|webm|mov|m4v)(\?|$)/i.test(src || '')
 
@@ -29,4 +34,13 @@ export function idYoutube(texto) {
   const m = t.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/)
   if (m) return m[1]
   return /^[\w-]{11}$/.test(t) ? t : null
+}
+
+// Google Drive: acepta cualquier enlace de «compartir» o el id y devuelve el id del archivo.
+export const esDrive = (t) => /^https:\/\/(drive|docs)\.google\.com\//i.test(String(t || '').trim())
+export function idDrive(texto) {
+  const t = String(texto || '').trim()
+  const m = t.match(/\/d\/([\w-]{10,})/) || t.match(/[?&]id=([\w-]{10,})/) || t.match(/^drive-(?:img|video):([\w-]{10,})$/)
+  if (m) return m[1]
+  return /^[\w-]{20,}$/.test(t) ? t : null
 }

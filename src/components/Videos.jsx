@@ -1,6 +1,6 @@
 import { Play } from 'lucide-react'
 import { useContenido } from '../contenido/ContenidoContext'
-import { esVideo, medioSeguro, idYoutube } from '../contenido/util'
+import { esVideo, medioSeguro, idYoutube, idDrive } from '../contenido/util'
 
 const fondos = { magenta: '#F29BC0', cian: '#8FD4F2', lima: '#D9E68F' }
 
@@ -8,6 +8,10 @@ function Reproductor({ v }) {
   const src = medioSeguro(v.src)
   const poster = medioSeguro(v.poster) || undefined
   const id = v.tipo === 'youtube' ? idYoutube(v.src) : null
+  const idD = v.tipo === 'drive' ? idDrive(v.src) : null
+  if (idD) {
+    return <iframe src={`https://drive.google.com/file/d/${idD}/preview`} title={v.titulo} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen loading="lazy" />
+  }
   if (id) {
     return (
       <iframe

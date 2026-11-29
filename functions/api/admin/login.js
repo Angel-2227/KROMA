@@ -4,7 +4,8 @@ import { json, iguales, crearSesion, cookieSesion } from '../../_lib/util.js'
 // Cuentas en la variable ADMIN_USERS (JSON): {"angel":"clave1","dana":"clave2"}
 export async function onRequestPost({ request, env }) {
   if (request.headers.get('X-Kroma') !== '1') return json({ error: 'Solicitud no válida' }, 403)
-  if (!env.SESSION_SECRET || !env.ADMIN_USERS) return json({ error: 'El panel no está configurado' }, 503)
+  if (!env.ADMIN_USERS) return json({ error: 'Falta la variable ADMIN_USERS (o falta volver a desplegar)' }, 503)
+  if (!env.SESSION_SECRET) return json({ error: 'Falta la variable SESSION_SECRET (o falta volver a desplegar)' }, 503)
   let usuarios = {}
   try { usuarios = JSON.parse(env.ADMIN_USERS) } catch { return json({ error: 'ADMIN_USERS no es JSON válido' }, 503) }
 
