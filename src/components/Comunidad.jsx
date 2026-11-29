@@ -3,6 +3,7 @@ import { Heart, MessageCircle, Share2, Send } from 'lucide-react'
 import { useContenido } from '../contenido/ContenidoContext'
 import { comentariosRespaldo } from '../data/comentarios'
 import { seguro } from '../contenido/util'
+import { E } from '../editor/E'
 
 const fondos = ['#F8DCE8', '#D6EFFA', '#EAF1C4', '#FBE3C4']
 const colores = ['#CA2F79', '#2AB0E6', '#BDD257', '#0F0F0F']
@@ -34,7 +35,7 @@ function Voz({ c }) {
 }
 
 export default function Comunidad() {
-  const { c } = useContenido()
+  const { c, editando, setSel } = useContenido()
   const t = c.textos.comunidad
   const modo = c.comentarios?.modo || 'ia'
   const manuales = c.comentarios?.lista || []
@@ -86,7 +87,7 @@ export default function Comunidad() {
   return (
     <section className="seccion" id="comunidad" aria-labelledby="t-comunidad">
       <h2 id="t-comunidad" className="titulo-bloque">
-        {t.titulo} <Heart className="titulo-corazon" size={26} fill="#CA2F79" aria-hidden="true" />
+        <E r={['textos', 'comunidad', 'titulo']} /> <Heart className="titulo-corazon" size={26} fill="#CA2F79" aria-hidden="true" />
       </h2>
       <div className="voces">
         {visibles.map((c, i) => <Voz key={`${c.usuario}-${i}`} c={c} />)}
@@ -110,7 +111,13 @@ export default function Comunidad() {
           <button className="btn-texto" onClick={() => setVerTodos(!verTodos)}>{verTodos ? 'Ver menos' : 'Ver más comentarios'}</button>
         )}
       </div>
-      {t.nota && <p className="nota">{t.nota}</p>}
+      {(t.nota || editando) && <E as="p" multi className="nota" r={['textos', 'comunidad', 'nota']} ph="Nota al pie (vacía = oculta)" />}
+      {editando && (
+        <p className="ed-ui ed-aviso">
+          Comentarios: {modo === 'ia' ? 'generados con IA' : modo === 'manual' ? 'escritos por ti' : 'los tuyos primero y luego IA'}.{' '}
+          <button type="button" onClick={() => setSel({ tipo: 'seccion', forma: 'comentarios' })}>Gestionar comentarios</button>
+        </p>
+      )}
     </section>
   )
 }

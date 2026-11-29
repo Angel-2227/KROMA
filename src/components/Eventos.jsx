@@ -4,22 +4,26 @@ import { useContenido } from '../contenido/ContenidoContext'
 import { seguro, esExterno } from '../contenido/util'
 import Foto from './Foto'
 import { Flor, Asterisco } from './Decor'
+import { E } from '../editor/E'
+import { BarraItem, BotonAgregar } from '../editor/Controles'
 
 const tinte = { magenta: '#F29BC0', cian: '#8FD4F2', lima: '#D9E68F' }
 
-function Tarjeta({ e, instagram }) {
+function Tarjeta({ e, instagram, lista, i, editando }) {
+  const R = (k) => [...lista, i, k]
   const href = e.enlace ? seguro(e.enlace) : e.destacado ? '#participar' : seguro(instagram)
   return (
-    <article className={`ev-card${e.destacado ? ' ev-destacado' : ''}`}>
-      <p className="ev-cat">{e.categoria}</p>
-      <h3>{e.titulo}</h3>
-      <p className="ev-sub">{e.subtitulo}</p>
+    <article className={`ev-card${e.destacado ? ' ev-destacado' : ''}`} data-item>
+      <BarraItem lista={lista} i={i} forma="evento" />
+      <E as="p" className="ev-cat" r={R('categoria')} ph="Categoría" />
+      <E as="h3" r={R('titulo')} ph="Título" />
+      <E as="p" className="ev-sub" r={R('subtitulo')} ph="Descripción" />
       <div className="ev-portada" style={{ background: tinte[e.color] || tinte.magenta }}>
-        <Foto src={e.imagen} alt={e.titulo} className="ev-img">
+        <Foto r={R('imagen')} src={e.imagen} alt={e.titulo} className="ev-img">
           <Flor color="rgba(255,255,255,.65)" className="ev-flor" />
           <Asterisco color="#0F0F0F" className="ev-asterisco" />
         </Foto>
-        {e.fecha && <span className="ev-fecha">{e.fecha}</span>}
+        {(e.fecha || editando) && <E className="ev-fecha" r={R('fecha')} ph="Fecha" />}
         <a className="ev-flecha" href={href} aria-label={`${e.titulo}: ver más`} {...(esExterno(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
           <ArrowUpRight size={20} />
         </a>
@@ -29,25 +33,26 @@ function Tarjeta({ e, instagram }) {
 }
 
 export default function Eventos() {
-  const { c } = useContenido()
+  const { c, editando } = useContenido()
   const t = c.textos.eventos
   const [vista, setVista] = useState('proximos')
   const lista = c.eventos[vista] || []
   return (
     <section className="seccion panel panel-magenta" id="eventos" aria-labelledby="t-eventos">
       <div className="panel-cab">
-        <h2 id="t-eventos" className="titulo-bloque claro">{t.titulo}</h2>
+        <E as="h2" id="t-eventos" className="titulo-bloque claro" r={['textos', 'eventos', 'titulo']} />
         <div className="pildoras" role="tablist" aria-label="Tipo de eventos">
-          {[['proximos', t.proximos], ['realizados', t.realizados]].map(([id, txt]) => (
+          {[['proximos', 'proximos'], ['realizados', 'realizados']].map(([id, k]) => (
             <button key={id} role="tab" id={`tab-${id}`} aria-selected={vista === id} aria-controls="lista-eventos" onClick={() => setVista(id)}>
-              {txt}
+              <E r={['textos', 'eventos', k]} />
             </button>
           ))}
         </div>
       </div>
       <div id="lista-eventos" role="tabpanel" aria-labelledby={`tab-${vista}`} className="ev-grid entra" key={vista}>
-        {lista.map((e, i) => <Tarjeta key={`${e.id || i}`} e={e} instagram={c.config.instagramUrl} />)}
+        {lista.map((e, i) => <Tarjeta key={`${e.id || i}`} e={e} instagram={c.config.instagramUrl} lista={['eventos', vista]} i={i} editando={editando} />)}
         {!lista.length && <p className="ev-vacio">Aún no hay eventos aquí.</p>}
+        <BotonAgregar lista={['eventos', vista]} nuevo={() => ({ id: Math.random().toString(36).slice(2, 8), categoria: 'Categoría', titulo: 'Nuevo evento', subtitulo: 'Descripción', fecha: 'Por definir', color: 'magenta', imagen: null, destacado: false, enlace: '' })}>Añadir evento</BotonAgregar>
       </div>
     </section>
   )

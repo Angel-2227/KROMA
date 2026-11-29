@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { useContenido } from '../contenido/ContenidoContext'
+import { E } from '../editor/E'
 
 // El logo del pie es la entrada discreta al panel: tres toques seguidos.
 export default function Pie() {
@@ -20,7 +21,7 @@ export default function Pie() {
       <button type="button" className="pie-logo" onClick={tocar} aria-label="Kroma">
         <img src="/logo.png" alt="" width="84" height="32" draggable="false" />
       </button>
-      <p>{c.textos.pie.texto}</p>
+      <E as="p" multi r={['textos', 'pie', 'texto']} />
     </footer>
   )
 }

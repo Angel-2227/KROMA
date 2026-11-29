@@ -1,6 +1,8 @@
 import { Play } from 'lucide-react'
 import { useContenido } from '../contenido/ContenidoContext'
 import { esVideo, medioSeguro, idYoutube, idDrive } from '../contenido/util'
+import { E } from '../editor/E'
+import { BarraItem, BotonAgregar } from '../editor/Controles'
 
 const fondos = { magenta: '#F29BC0', cian: '#8FD4F2', lima: '#D9E68F' }
 
@@ -38,19 +40,21 @@ export default function Videos() {
   const { c } = useContenido()
   return (
     <section className="seccion" id="videos" aria-labelledby="t-videos">
-      <h2 id="t-videos" className="titulo-bloque">{c.textos.videos.titulo}</h2>
+      <E as="h2" id="t-videos" className="titulo-bloque" r={['textos', 'videos', 'titulo']} />
       <div className="vid-fila">
         {c.videos.map((v, i) => (
-          <figure className="vid-card" key={`${v.id || i}`}>
+          <figure className="vid-card" key={`${v.id || i}`} data-item>
+            <BarraItem lista={['videos']} i={i} forma="video" />
             <div className="vid-marco" style={{ background: fondos[v.color] || fondos.magenta }}>
               <Reproductor v={v} />
             </div>
             <figcaption>
-              <strong>{v.titulo}</strong>
-              <span>{v.detalle}</span>
+              <E as="strong" r={['videos', i, 'titulo']} ph="Título" />
+              <E r={['videos', i, 'detalle']} ph="Descripción" />
             </figcaption>
           </figure>
         ))}
+        <BotonAgregar lista={['videos']} nuevo={() => ({ id: Math.random().toString(36).slice(2, 8), titulo: 'Nuevo video', detalle: '', tipo: 'drive', src: null, poster: null, color: 'magenta' })}>Añadir video</BotonAgregar>
       </div>
     </section>
   )

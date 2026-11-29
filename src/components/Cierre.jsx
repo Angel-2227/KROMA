@@ -2,6 +2,7 @@ import { Send, MapPin, CalendarDays } from 'lucide-react'
 import { useContenido } from '../contenido/ContenidoContext'
 import { seguro } from '../contenido/util'
 import { FlorG, IconoInstagram, Flor, Asterisco } from './Decor'
+import { E } from '../editor/E'
 
 export default function Cierre() {
   const { c } = useContenido()
@@ -11,9 +12,9 @@ export default function Cierre() {
     <section className="seccion cierre" id="cierre" aria-labelledby="t-cierre">
       <div className="cierre-titulo">
         <h2 id="t-cierre">
-          <span>{t.linea1}</span>
-          <span>{t.linea2}</span>
-          <em className="script">{t.script}</em>
+          <E r={['textos', 'cierre', 'linea1']} />
+          <E r={['textos', 'cierre', 'linea2']} />
+          <em className="script"><E r={['textos', 'cierre', 'script']} /></em>
         </h2>
       </div>
       <div className="sol" aria-hidden="true">
@@ -30,15 +31,15 @@ export default function Cierre() {
         </svg>
       </div>
       <div className="cierre-tarjeta">
-        <h3>{t.tarjetaTitulo}</h3>
-        <p>{t.tarjetaTexto}</p>
+        <E as="h3" r={['textos', 'cierre', 'tarjetaTitulo']} />
+        <E as="p" multi r={['textos', 'cierre', 'tarjetaTexto']} />
         <a className="btn btn-primario" href={seguro(c.config.instagramUrl)} target="_blank" rel="noopener noreferrer">
-          <IconoInstagram size={18} /> {t.boton}
+          <IconoInstagram size={18} /> <E r={['textos', 'cierre', 'boton']} />
         </a>
       </div>
       <ul className="cierre-datos">
-        <li><IconoInstagram size={18} /> {c.config.instagramUsuario}</li>
-        <li><MapPin size={18} /> {e.lugar}</li>
+        <li><IconoInstagram size={18} /> <E r={['config', 'instagramUsuario']} /></li>
+        <li><MapPin size={18} /> <E r={['config', 'evento', 'lugar']} /></li>
         <li><CalendarDays size={18} /> {e.fecha === e.hora ? `Fecha y hora: ${String(e.fecha).toLowerCase()}` : `${e.fecha}, ${e.hora}`}</li>
         <li><Send size={18} /> Mensajes por Instagram</li>
       </ul>

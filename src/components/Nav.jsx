@@ -1,6 +1,7 @@
 import { useContenido } from '../contenido/ContenidoContext'
 import { seguro } from '../contenido/util'
 import { IconoInstagram } from './Decor'
+import { E } from '../editor/E'
 
 const ENLACES = { nosotros: 'Nosotros', eventos: 'Eventos', videos: 'Videos', participar: 'Participar', comunidad: 'Comunidad' }
 
@@ -18,7 +19,7 @@ export default function Nav() {
         ))}
       </ul>
       <a className="btn btn-primario btn-chico" href={seguro(c.config.instagramUrl)} target="_blank" rel="noopener noreferrer">
-        <IconoInstagram size={16} /> {c.textos.nav.cta}
+        <IconoInstagram size={16} /> <E r={['textos', 'nav', 'cta']} />
       </a>
     </nav>
   )

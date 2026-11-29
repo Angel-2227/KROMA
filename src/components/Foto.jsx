@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { esVideo, medioSeguro } from '../contenido/util'
+import { BotonMedio } from '../editor/Controles'
 
 // Muestra imagen, video (loop, sin sonido), YouTube («youtube:ID») o Google Drive
 // («drive-img:ID» / «drive-video:ID»). Si no existe o falla, muestra el dibujo (children).
-export default function Foto({ src, alt = '', className, children }) {
+function FotoBase({ src, alt = '', className, children }) {
   const [intento, setIntento] = useState(0)
   const [fallo, setFallo] = useState(false)
   const url = medioSeguro(src)
@@ -34,4 +35,15 @@ export default function Foto({ src, alt = '', className, children }) {
     return <video src={url} className={className} autoPlay muted loop playsInline preload="metadata" onError={() => setFallo(true)} aria-label={alt} />
   }
   return <img src={url} alt={alt} className={className} onError={() => setFallo(true)} loading="lazy" />
+}
+
+// `r` (ruta del dato) activa el botón «Cambiar» en el modo editor.
+export default function Foto({ r, aceptar, ...props }) {
+  if (!r) return <FotoBase {...props} />
+  return (
+    <>
+      <FotoBase {...props} />
+      <BotonMedio r={r} aceptar={aceptar} />
+    </>
+  )
 }

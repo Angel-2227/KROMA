@@ -8,6 +8,8 @@ export function fusionar(base, extra) {
   return salida
 }
 
+export const getIn = (obj, ruta) => ruta.reduce((o, k) => (o == null ? undefined : o[k]), obj)
+
 export function setIn(obj, ruta, valor) {
   if (!ruta.length) return valor
   const [k, ...resto] = ruta
@@ -25,7 +27,6 @@ export const medioSeguro = (src) => {
   if (/^(https:\/\/|\/(?!\/)|youtube:)/i.test(t) || /^drive-(img|video):[\w-]{10,}$/.test(t)) return t
   return null
 }
-  typeof src === 'string' && /^(https:\/\/|\/(?!\/)|youtube:)/i.test(src.trim()) ? src.trim() : null
 export const esVideo = (src) => /\.(mp4|webm|mov|m4v)(\?|$)/i.test(src || '')
 
 // Acepta el id o cualquier enlace de YouTube y devuelve el id de 11 caracteres.

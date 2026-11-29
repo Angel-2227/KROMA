@@ -48,3 +48,13 @@ Repo en GitHub → Cloudflare Pages. Build command `npm run build`, output `dist
 
 ## Pendientes del brief
 Fecha, hora y dirección · usuario real de Instagram · fotos y videos reales · eventos realizados · arte de productos.
+
+## Editor visual (admin)
+
+Al entrar (tres toques al logo del pie + login) la página se abre en modo edición:
+
+- Texto: haz clic sobre cualquier texto y escribe. Enter o clic fuera guarda; Esc cancela.
+- Fotos y videos: botón «Cambiar» sobre cada imagen (pega el enlace de Drive).
+- Elementos (eventos, productos, videos, pasos, metas): al pasar el cursor aparece una barra para mover, duplicar, abrir opciones o eliminar; «Añadir» crea uno nuevo.
+- Secciones: la barra de arriba a la derecha de cada una sube, baja, oculta, añade una sección libre debajo o abre sus ajustes.
+- Barra superior: deshacer/rehacer (Ctrl+Z / Ctrl+Mayús+Z), Datos (fecha, hora, lugar, Instagram, metas), Vista, Panel (el panel de listas anterior), Anterior (versión publicada previa) y Publicar (Ctrl+S).

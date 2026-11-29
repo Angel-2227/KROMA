@@ -54,3 +54,27 @@
 .adm-flotante { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 1000; background: #0F0F0F; color: #fff; border-radius: 999px; padding: 8px 10px 8px 18px; display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: .85rem; box-shadow: 0 6px 20px rgba(0, 0, 0, .3); max-width: calc(100% - 24px); flex-wrap: wrap; justify-content: center; }
 .adm-flotante .adm-btn { padding: 7px 14px; }
 @media (max-width: 560px) { .adm-tabs { top: 120px; } .adm-medios li { grid-template-columns: 64px 1fr; } .adm-medios .adm-fila { grid-column: 1 / -1; } }
+
+/* ---------- Barra del editor visual ---------- */
+.adm-barra-fija { position: fixed; top: 0; left: 0; right: 0; z-index: 1100; flex-wrap: nowrap; padding: 8px 14px; min-height: 56px; gap: 12px; }
+.adm-marca { display: grid; line-height: 1.1; flex: none; }
+.adm-estado-barra { margin: 0; flex: 1; min-width: 0; font-size: .8rem; font-weight: 600; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.adm-barra-fija .adm-fila { flex-wrap: nowrap; flex: none; }
+.adm-barra-fija .adm-btn { padding: 8px 12px; white-space: nowrap; }
+.adm-barra-fija .adm-btn-suave { color: #fff; }
+.adm-barra-fija .adm-btn:disabled { opacity: .35; }
+.adm.adm { padding-top: 56px; }
+.adm .adm-tabs { top: 56px; }
+.adm-inspector { position: fixed; z-index: 1050; top: 56px; right: 0; bottom: 0; width: min(380px, 100%); background: #FBF3E6; border-left: 3px solid #0F0F0F; overflow-y: auto; font-family: 'Montserrat', system-ui, sans-serif; color: #0F0F0F; box-shadow: -8px 0 24px rgba(0, 0, 0, .18); }
+.adm-inspector > header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px 12px 18px; background: #CA2F79; color: #fff; }
+.adm-inspector .adm-icono { background: #fff; }
+.adm-inspector input[type='text'], .adm-inspector textarea, .adm-inspector select { width: 100%; padding: 11px 14px; border: 2px solid rgba(15, 15, 15, .2); border-radius: 14px; background: #fff; font: 500 .95rem 'Montserrat', sans-serif; color: #0F0F0F; }
+.adm-inspector :focus-visible { outline: 3px solid #2AB0E6; outline-offset: 2px; }
+.adm-inspector .adm-cuerpo { padding-bottom: 40px; }
+.adm-inspector h3 { margin: 12px 0 0; font-weight: 900; color: #CA2F79; text-transform: uppercase; font-size: 1rem; }
+.adm-inspector .adm-ayuda { font-size: .85rem; }
+@media (max-width: 900px) { .adm-barra-fija .adm-btn span, .adm-marca small { display: none; } .adm-barra-fija .adm-btn { padding: 8px 10px; } .adm-estado-barra { display: none; } .adm-barra-fija { justify-content: space-between; } }
+@media (max-width: 700px) {
+  .adm-inspector { top: auto; height: 62vh; width: 100%; border-left: 0; border-top: 3px solid #0F0F0F; border-radius: 20px 20px 0 0; }
+}
+@media (max-width: 700px) { .adm-marca { display: none; } .adm-barra-fija { padding: 8px 10px; } .adm-barra-fija .adm-fila { gap: 6px; width: 100%; justify-content: space-between; } .adm-barra-fija .adm-btn { padding: 8px; } }
