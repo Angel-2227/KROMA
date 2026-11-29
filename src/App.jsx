@@ -1,4 +1,6 @@
-import { Fragment, lazy, Suspense } from 'react'
+import { Fragment, lazy, Suspense, useEffect } from 'react'
+import { seguro } from './contenido/util'
+import InstagramPopup from './components/InstagramPopup'
 import { ContenidoProvider, useContenido } from './contenido/ContenidoContext'
 import { NOMBRES_SECCION } from './contenido/defaults'
 import { BarraSeccion } from './editor/Controles'
@@ -24,7 +26,19 @@ const AJUSTES = {
 }
 
 function Pagina() {
-  const { c, adminMontado, editando } = useContenido()
+  const { c, adminMontado, editando, abrirIG } = useContenido()
+  // Los botones de Instagram abren la ventana de la página (salvo que se desactive).
+  useEffect(() => {
+    if (editando || c.instagram?.popup === false) return undefined
+    const f = (e) => {
+      const a = e.target.closest?.('a[href]')
+      if (!a || a.closest('.ig-tel')) return
+      const u = seguro(c.config.instagramUrl)
+      if (u !== '#' && (a.getAttribute('href') === u || a.href === u)) { e.preventDefault(); abrirIG('perfil') }
+    }
+    document.addEventListener('click', f)
+    return () => document.removeEventListener('click', f)
+  }, [editando, c.instagram?.popup, c.config.instagramUrl])
   const { orden, ocultas } = c.secciones
   // En el editor se ven también las ocultas (atenuadas) para poder volver a mostrarlas.
   const lista = editando ? orden : orden.filter((k) => !ocultas.includes(k))
@@ -51,9 +65,12 @@ function Pagina() {
             if (!S) return null
             cuerpo = <S />
           }
-          if (!editando) return <Fragment key={k}>{cuerpo}</Fragment>
+          const est = c.secciones.estilos?.[k] || {}
+          const vars = { ...(est.bg ? { '--sec-bg': est.bg } : {}), ...(est.card ? { '--sec-card': est.card } : {}) }
+          const cls = `${est.bg ? ' tiene-bg' : ''}${est.card ? ' tiene-card' : ''}`
+          if (!editando) return cls ? <div key={k} className={cls.trim()} style={vars}>{cuerpo}</div> : <Fragment key={k}>{cuerpo}</Fragment>
           return (
-            <div key={k} className={`sec-envoltorio ed-seccion${ocultas.includes(k) ? ' ed-oculta' : ''}`}>
+            <div key={k} className={`sec-envoltorio ed-seccion${ocultas.includes(k) ? ' ed-oculta' : ''}${cls}`} style={vars}>
               <BarraSeccion k={k} nombre={nombre} i={orden.indexOf(k)} total={orden.length} extraId={extraId} ajustes={ajustes} />
               {cuerpo}
             </div>
@@ -61,6 +78,7 @@ function Pagina() {
         })}
       </main>
       <Pie />
+      <InstagramPopup />
       {adminMontado && (
         <Suspense fallback={null}>
           <Admin />

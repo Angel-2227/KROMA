@@ -17,6 +17,9 @@ export function ContenidoProvider({ children }) {
   const [cargado, setCargado] = useState(false)
   const [adminMontado, setAdminMontado] = useState(false)
   const [editando, setEditando] = useState(false) // modo editor visual activo
+  const [ig, setIg] = useState({ abierto: false, vista: 'perfil' })
+  const abrirIG = (vista = 'perfil') => setIg({ abierto: true, vista })
+  const cerrarIG = () => setIg((x) => ({ ...x, abierto: false }))
   const [sel, setSel] = useState(null) // elemento abierto en el inspector
   edRef.current = editando
 
@@ -75,7 +78,7 @@ export function ContenidoProvider({ children }) {
     return () => { clearInterval(t); document.removeEventListener('visibilitychange', ciclo) }
   }, [])
 
-  const valor = { c, up, deshacer, rehacer, reemplazar, nHistorial, cargado, adminMontado, setAdminMontado, editando, setEditando, sel, setSel }
+  const valor = { c, up, deshacer, rehacer, reemplazar, nHistorial, cargado, adminMontado, setAdminMontado, editando, setEditando, sel, setSel, ig, setIg, abrirIG, cerrarIG }
   return <Ctx.Provider value={valor}>{children}</Ctx.Provider>
 }
 

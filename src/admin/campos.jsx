@@ -27,6 +27,18 @@ export function Selector({ etiqueta, valor, onChange, opciones }) {
   )
 }
 
+export function Color({ etiqueta, valor, onChange }) {
+  return (
+    <div className="adm-campo">
+      <span>{etiqueta}</span>
+      <div className="adm-fila">
+        <input type="color" value={/^#[0-9a-f]{6}$/i.test(valor || '') ? valor : '#ffffff'} onChange={(e) => onChange(e.target.value)} aria-label={etiqueta} style={{ width: 54, height: 36, padding: 2 }} />
+        <button type="button" className="adm-btn adm-btn-suave" onClick={() => onChange(null)} disabled={!valor}>Quitar color</button>
+      </div>
+    </div>
+  )
+}
+
 export function Casilla({ etiqueta, valor, onChange }) {
   return (
     <label className="adm-casilla">

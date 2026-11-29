@@ -82,5 +82,18 @@ export const DEFAULTS = {
   productos,
   videos,
   comentarios: { modo: 'ia', lista: [] }, // modo: 'ia' | 'manual' | 'mixto'
+  instagram: {
+    popup: true,
+    nombre: 'Kroma | Empresa creativa',
+    bio: '🎨 Esta pared también es tuya\n📍 Cerca de la Javeriana, Bogotá\n¿Listos para co-crear?',
+    avatar: null,
+    publicaciones: '0',
+    seguidores: '0',
+    siguiendo: '0',
+    posts: [],
+    bienvenida: '¡Hola! Soy el asistente de Kroma. Pregúntame lo que quieras sobre «Esta pared también es tuya».',
+    sugerencias: ['¿Cuándo es el evento?', '¿Necesito experiencia?', '¿Qué materiales ponen?'],
+  },
+  ia: { contexto: '' }, // información que la IA usa para responder en el chat de Instagram
   extras: [], // secciones libres creadas desde el panel
 }

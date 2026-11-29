@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { LogOut, Save, Eye, Undo2, Redo2, History, LayoutList, MousePointerClick, CalendarDays } from 'lucide-react'
+import { LogOut, Save, Eye, Undo2, Redo2, History, LayoutList, MousePointerClick, CalendarDays, MessageCircle } from 'lucide-react'
 import { useContenido } from '../contenido/ContenidoContext'
 import { DEFAULTS } from '../contenido/defaults'
 import { fusionar } from '../contenido/util'
@@ -188,6 +188,7 @@ function AdminInterno() {
         {modo === 'editor' ? (
           <>
             <button type="button" className="adm-btn adm-btn-suave" onClick={() => setSel({ tipo: 'seccion', forma: 'datos' })} title="Fecha, hora, lugar, Instagram y metas"><CalendarDays size={16} /><span>Datos</span></button>
+            <button type="button" className="adm-btn adm-btn-suave" onClick={() => setSel({ tipo: 'seccion', forma: 'instagram' })} title="Ventana de Instagram y contexto de la IA"><MessageCircle size={16} /><span>Instagram</span></button>
             <button type="button" className="adm-btn adm-btn-suave" onClick={() => setModo('vista')}><Eye size={16} /><span>Vista</span></button>
             <button type="button" className="adm-btn adm-btn-suave" onClick={() => setModo('panel')}><LayoutList size={16} /><span>Panel</span></button>
           </>

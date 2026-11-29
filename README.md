@@ -63,3 +63,9 @@ Al entrar (tres toques al logo del pie + login) la página se abre en modo edici
 - **Foto / video:** arrastra la esquina azul para cambiar el tamaño del marco. «Encuadrar» permite arrastrar la imagen, hacer zoom (rueda, pellizco o deslizador) y elegir «Completa» o «Rellenar» sin cambiar el tamaño del marco. En videos de YouTube/Drive el zoom y movimiento funcionan, pero el reproductor interno no se puede recortar con precisión.
 - **Texto:** haz clic en él y en el panel lateral ajusta tamaño, ancho máximo y alineación.
 - **Publicación:** los visitantes ven los cambios al recargar o en ≤15 s sin recargar. Cloudflare KV puede tardar hasta ~30–60 s en propagarse a otras regiones.
+
+### Colores, sonido, Instagram e IA (editor)
+- **Color de texto:** clic en el texto → panel lateral → «Color del texto».
+- **Colores de sección y tarjetas:** icono de paleta en la barra de cada sección (fondo y tarjetas). Cada tarjeta de evento/producto tiene además su propio «Color de fondo».
+- **Sonido de videos:** opciones del video → «Con sonido».
+- **Ventana de Instagram:** botón «Instagram» de la barra superior. Los botones de Instagram de la página abren una réplica del perfil con su chat. El chat usa la IA (`/api/chat`, misma `GROQ_API_KEY`) y responde solo con la «Información del evento para la IA» que cargues allí (más fecha, hora y lugar de «Datos»). Hay que **Publicar** para que la IA vea los cambios.

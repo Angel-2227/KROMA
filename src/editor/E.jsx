@@ -22,7 +22,7 @@ export function E({ r, as: Tag = 'span', multi = false, ph = 'Escribe aquí', cl
     return () => window.removeEventListener('resize', ap)
   }, [vt?.s, texto, editando])
   const { style: estiloProp, ...otros } = resto
-  const estiloV = vt ? { ...(vt.w ? { display: 'block', maxWidth: vt.w, width: '100%', ...(vt.a === 'center' ? { marginInline: 'auto' } : vt.a === 'right' ? { marginLeft: 'auto' } : {}) } : {}), ...(vt.a ? { textAlign: vt.a } : {}) } : {}
+  const estiloV = vt ? { ...(vt.w ? { display: 'block', maxWidth: vt.w, width: '100%', ...(vt.a === 'center' ? { marginInline: 'auto' } : vt.a === 'right' ? { marginLeft: 'auto' } : {}) } : {}), ...(vt.a ? { textAlign: vt.a } : {}), ...(vt.col ? { color: vt.col } : {}) } : {}
   resto = otros
   if (!editando) return <Tag ref={ref} className={className} {...resto} style={{ ...estiloProp, ...estiloV }}>{texto}</Tag>
 

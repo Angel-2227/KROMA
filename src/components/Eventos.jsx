@@ -14,7 +14,7 @@ function Tarjeta({ e, instagram, lista, i, editando }) {
   const R = (k) => [...lista, i, k]
   const href = e.enlace ? seguro(e.enlace) : e.destacado ? '#participar' : seguro(instagram)
   return (
-    <article className={`ev-card${e.destacado ? ' ev-destacado' : ''}`} data-item>
+    <article className={`ev-card${e.destacado ? ' ev-destacado' : ''}`} data-item style={e.bg ? { background: e.bg } : undefined}>
       <BarraItem lista={lista} i={i} forma="evento" />
       <E as="p" className="ev-cat" r={R('categoria')} ph="Categoría" />
       <E as="h3" r={R('titulo')} ph="Título" />

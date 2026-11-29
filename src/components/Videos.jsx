@@ -18,7 +18,7 @@ function Reproductor({ v }) {
   if (id) {
     return (
       <iframe
-        src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}`}
+        src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}${v.sonido === false ? '?mute=1' : ''}`}
         title={v.titulo}
         allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
         allowFullScreen
@@ -26,8 +26,9 @@ function Reproductor({ v }) {
       />
     )
   }
+  const sonido = v.sonido !== false
   if (src && (v.tipo === 'mp4' || esVideo(src))) {
-    return <video src={src} poster={poster} controls playsInline preload="metadata" />
+    return <video src={src} poster={poster} controls playsInline preload="metadata" muted={!sonido} className={sonido ? undefined : 'sin-sonido'} onVolumeChange={(e) => { if (!sonido && !e.currentTarget.muted) e.currentTarget.muted = true }} />
   }
   return (
     <div className="vid-vacio">

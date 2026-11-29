@@ -1,4 +1,4 @@
-import { ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Copy, Trash2, SlidersHorizontal, Plus, Eye, EyeOff, ImagePlus } from 'lucide-react'
+import { ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Copy, Trash2, SlidersHorizontal, Palette, Plus, Eye, EyeOff, ImagePlus } from 'lucide-react'
 import { useContenido } from '../contenido/ContenidoContext'
 import { getIn } from '../contenido/util'
 
@@ -89,6 +89,7 @@ export function BarraSeccion({ k, nombre, i, total, extraId, ajustes }) {
       <button type="button" onClick={() => mover(-1)} disabled={i === 0} aria-label="Subir sección"><ArrowUp size={15} /></button>
       <button type="button" onClick={() => mover(1)} disabled={i === total - 1} aria-label="Bajar sección"><ArrowDown size={15} /></button>
       <button type="button" onClick={alternar} aria-label={oculta ? 'Mostrar sección' : 'Ocultar sección'}>{oculta ? <Eye size={15} /> : <EyeOff size={15} />}</button>
+      <button type="button" onClick={() => setSel({ tipo: 'seccion', forma: 'estilo', k, nombre })} aria-label="Colores de la sección"><Palette size={15} /></button>
       {ajustes && <button type="button" onClick={() => setSel(ajustes)} aria-label="Ajustes de la sección"><SlidersHorizontal size={15} /></button>}
       <button type="button" onClick={nueva} aria-label="Añadir sección libre debajo"><Plus size={15} /></button>
       {extraId && <button type="button" className="ed-rojo" onClick={borrar} aria-label="Eliminar sección"><Trash2 size={15} /></button>}

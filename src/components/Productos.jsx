@@ -15,7 +15,7 @@ export default function Productos() {
       </div>
       <div className="prod-grid">
         {c.productos.map((p, i) => (
-          <article className="prod-card" key={`${p.id || i}`} data-item>
+          <article className="prod-card" key={`${p.id || i}`} data-item style={p.bg ? { background: p.bg } : undefined}>
             <BarraItem lista={['productos']} i={i} forma="producto" />
             <Marco className="prod-arte" r={['productos', i, 'imagen']}>
               <Foto r={['productos', i, 'imagen']} aceptar="image/*" src={p.imagen} alt={p.nombre} className="prod-img">
