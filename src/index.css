@@ -305,3 +305,23 @@ section[id] { scroll-margin-top: 16px; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Sección libre, pie y pequeños añadidos ---------- */
+.libre-parrafo { white-space: pre-line; }
+.ev-vacio { grid-column: 1 / -1; color: #fff; font-weight: 600; }
+.nos-foto video, .libre-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.libre { display: grid; gap: 20px; align-items: center; }
+.libre-texto { display: grid; gap: 14px; justify-items: start; }
+.libre-media { border-radius: 22px; overflow: hidden; background: rgba(15, 15, 15, .08); aspect-ratio: 16 / 10; }
+.libre-media img, .libre-media video, .libre-media iframe { width: 100%; height: 100%; object-fit: cover; display: block; border: 0; }
+.libre-papel { background: var(--papel-2); }
+.libre-magenta { background: var(--magenta); color: #fff; }
+.libre-magenta .titulo-bloque { color: #fff; }
+.libre-magenta .btn-primario { background: #fff; color: var(--magenta); }
+.libre-cian { background: var(--cian); }
+.libre-cian .titulo-bloque { color: var(--negro); }
+.libre-lima { background: var(--lima); }
+.libre-lima .titulo-bloque { color: var(--negro); }
+@media (min-width: 760px) { .libre { grid-template-columns: 1fr 1fr; } }
+.pie-logo { background: none; border: 0; padding: 0; cursor: default; user-select: none; -webkit-tap-highlight-color: transparent; line-height: 0; }
+.pie-logo img { height: 32px; width: auto; pointer-events: none; }

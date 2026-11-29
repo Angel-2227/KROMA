@@ -1,22 +1,26 @@
 import { Play } from 'lucide-react'
-import { videos } from '../data/videos'
+import { useContenido } from '../contenido/ContenidoContext'
+import { esVideo, medioSeguro, idYoutube } from '../contenido/util'
 
 const fondos = { magenta: '#F29BC0', cian: '#8FD4F2', lima: '#D9E68F' }
 
 function Reproductor({ v }) {
-  if (v.tipo === 'mp4' && v.src) {
-    return <video src={v.src} poster={v.poster || undefined} controls playsInline preload="metadata" />
-  }
-  if (v.tipo === 'youtube' && v.src) {
+  const src = medioSeguro(v.src)
+  const poster = medioSeguro(v.poster) || undefined
+  const id = v.tipo === 'youtube' ? idYoutube(v.src) : null
+  if (id) {
     return (
       <iframe
-        src={`https://www.youtube-nocookie.com/embed/${v.src}`}
+        src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}`}
         title={v.titulo}
         allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
         allowFullScreen
         loading="lazy"
       />
     )
+  }
+  if (src && (v.tipo === 'mp4' || esVideo(src))) {
+    return <video src={src} poster={poster} controls playsInline preload="metadata" />
   }
   return (
     <div className="vid-vacio">
@@ -27,13 +31,14 @@ function Reproductor({ v }) {
 }
 
 export default function Videos() {
+  const { c } = useContenido()
   return (
     <section className="seccion" id="videos" aria-labelledby="t-videos">
-      <h2 id="t-videos" className="titulo-bloque">Mira antes de llegar</h2>
+      <h2 id="t-videos" className="titulo-bloque">{c.textos.videos.titulo}</h2>
       <div className="vid-fila">
-        {videos.map((v) => (
-          <figure className="vid-card" key={v.id}>
-            <div className="vid-marco" style={{ background: fondos[v.color] }}>
+        {c.videos.map((v, i) => (
+          <figure className="vid-card" key={`${v.id || i}`}>
+            <div className="vid-marco" style={{ background: fondos[v.color] || fondos.magenta }}>
               <Reproductor v={v} />
             </div>
             <figcaption>

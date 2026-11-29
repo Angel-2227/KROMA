@@ -15,7 +15,7 @@ export const config = {
     fecha: 'Por definir',
     hora: 'Por definir',
     lugar: 'Calle cerca de la U. Javeriana, Bogotá',
-    direccion: 'Dirección por definir',
+    direccion: 'Cl 42 #7 (por confirmar)',
     duracion: '3 a 5 horas',
   },
 

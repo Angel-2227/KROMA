@@ -1,9 +1,12 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { config } from '../data/config'
+import { useContenido } from '../contenido/ContenidoContext'
+import { seguro } from '../contenido/util'
 import Foto from './Foto'
 import { EscenaPared, Flor, Asterisco, Garabato, IconoInstagram } from './Decor'
 
 export default function Hero() {
+  const { c } = useContenido()
+  const t = c.textos.hero
   const reducir = useReducedMotion()
   const contenedor = { hidden: {}, visible: { transition: { staggerChildren: reducir ? 0 : 0.12, delayChildren: 0.1 } } }
   const linea = reducir
@@ -20,35 +23,30 @@ export default function Hero() {
       <div className="hero-bola" aria-hidden="true" />
 
       <div className="hero-texto">
-        <p className="hero-presenta">Kroma presenta</p>
+        <p className="hero-presenta">{t.presenta}</p>
         <motion.h1 className="hero-titulo" variants={contenedor} initial="hidden" animate="visible">
-          <span className="linea"><motion.span variants={linea}>Esta pared</motion.span></span>
-          <span className="linea"><motion.span variants={linea}>también</motion.span></span>
+          {t.linea1 && <span className="linea"><motion.span variants={linea}>{t.linea1}</motion.span></span>}
+          {t.linea2 && <span className="linea"><motion.span variants={linea}>{t.linea2}</motion.span></span>}
           <span className="linea linea-script">
-            <motion.span variants={linea}>es <em className="script">tuya</em></motion.span>
+            <motion.span variants={linea}>{t.linea3} <em className="script">{t.script}</em></motion.span>
           </span>
         </motion.h1>
-        <p className="hero-sub">
-          Una calle cerca de la Javeriana, en Bogotá, para pintar y pegar stickers entre todos.
-          No necesitas experiencia. Los materiales los ponemos nosotros.
-        </p>
+        <p className="hero-sub">{t.parrafo}</p>
         <div className="hero-botones">
-          <a className="btn btn-primario" href="#participar">Quiero participar</a>
-          <a className="btn-texto" href={config.instagramUrl} target="_blank" rel="noopener noreferrer">
-            <IconoInstagram size={18} /> Ver en Instagram
+          <a className="btn btn-primario" href="#participar">{t.botonPrincipal}</a>
+          <a className="btn-texto" href={seguro(c.config.instagramUrl)} target="_blank" rel="noopener noreferrer">
+            <IconoInstagram size={18} /> {t.botonSecundario}
           </a>
         </div>
       </div>
 
       <motion.div className="hero-visual" variants={arco} initial="hidden" animate="visible">
         <div className="hero-arco">
-          <Foto src={config.imagenes?.hero} alt="Pared intervenida por la comunidad" className="hero-foto">
+          <Foto src={c.config.imagenes?.hero} alt="Pared intervenida por la comunidad" className="hero-foto">
             <EscenaPared />
           </Foto>
         </div>
-        <div className="hero-sello" aria-hidden="true">
-          <span>{config.subtitulo}</span>
-        </div>
+        <div className="hero-sello" aria-hidden="true"><span>{t.sello}</span></div>
         <Garabato color="#CA2F79" className="deco hero-garabato" />
       </motion.div>
     </header>

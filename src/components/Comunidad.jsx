@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Heart, MessageCircle, Share2, Send } from 'lucide-react'
-import { config } from '../data/config'
+import { useContenido } from '../contenido/ContenidoContext'
 import { comentariosRespaldo } from '../data/comentarios'
+import { seguro } from '../contenido/util'
 
 const fondos = ['#F8DCE8', '#D6EFFA', '#EAF1C4', '#FBE3C4']
 const colores = ['#CA2F79', '#2AB0E6', '#BDD257', '#0F0F0F']
@@ -33,6 +34,10 @@ function Voz({ c }) {
 }
 
 export default function Comunidad() {
+  const { c } = useContenido()
+  const t = c.textos.comunidad
+  const modo = c.comentarios?.modo || 'ia'
+  const manuales = c.comentarios?.lista || []
   const [generados, setGenerados] = useState(comentariosRespaldo)
   const [propios, setPropios] = useState([])
   const [texto, setTexto] = useState('')
@@ -41,6 +46,7 @@ export default function Comunidad() {
   const [aviso, setAviso] = useState('')
 
   useEffect(() => {
+    if (modo === 'manual') return undefined
     const ctrl = new AbortController()
     const tiempo = setTimeout(() => ctrl.abort(), 7000)
     fetch('/api/comentarios', { signal: ctrl.signal })
@@ -51,9 +57,10 @@ export default function Comunidad() {
       .catch(() => {})
       .finally(() => clearTimeout(tiempo))
     return () => { ctrl.abort(); clearTimeout(tiempo) }
-  }, [])
+  }, [modo])
 
-  const todos = [...propios, ...generados]
+  const base = modo === 'manual' ? manuales : modo === 'mixto' ? [...manuales, ...generados] : generados
+  const todos = [...propios, ...base]
   const visibles = verTodos ? todos : todos.slice(0, 3)
 
   function enviar(e) {
@@ -66,7 +73,7 @@ export default function Comunidad() {
   }
 
   async function compartir() {
-    const datos = { title: 'KROMA: Esta pared también es tuya', text: config.subtitulo, url: window.location.href }
+    const datos = { title: 'KROMA: Esta pared también es tuya', text: c.config.subtitulo, url: window.location.href }
     try {
       if (navigator.share) await navigator.share(datos)
       else {
@@ -79,7 +86,7 @@ export default function Comunidad() {
   return (
     <section className="seccion" id="comunidad" aria-labelledby="t-comunidad">
       <h2 id="t-comunidad" className="titulo-bloque">
-        Comunidad <Heart className="titulo-corazon" size={26} fill="#CA2F79" aria-hidden="true" />
+        {t.titulo} <Heart className="titulo-corazon" size={26} fill="#CA2F79" aria-hidden="true" />
       </h2>
       <div className="voces">
         {visibles.map((c, i) => <Voz key={`${c.usuario}-${i}`} c={c} />)}
@@ -91,11 +98,11 @@ export default function Comunidad() {
           </button>
           <span className="inter-dato"><MessageCircle size={18} /> {86 + propios.length}</span>
           <button className="inter-btn" onClick={compartir}><Share2 size={18} /> 214</button>
-          <a className="inter-btn" href={config.instagramUrl} target="_blank" rel="noopener noreferrer"><Send size={18} /> Mensaje</a>
+          <a className="inter-btn" href={seguro(c.config.instagramUrl)} target="_blank" rel="noopener noreferrer"><Send size={18} /> Mensaje</a>
         </div>
         <form className="inter-form" onSubmit={enviar}>
           <label className="sr" htmlFor="coment">Escribe un comentario</label>
-          <input id="coment" value={texto} onChange={(e) => setTexto(e.target.value)} maxLength={140} placeholder="¿Qué vas a dejar en la pared?" />
+          <input id="coment" value={texto} onChange={(e) => setTexto(e.target.value)} maxLength={140} placeholder={t.placeholder} />
           <button className="btn btn-primario btn-chico" type="submit">Comentar</button>
         </form>
         <p className="sr" role="status" aria-live="polite">{aviso}</p>
@@ -103,7 +110,7 @@ export default function Comunidad() {
           <button className="btn-texto" onClick={() => setVerTodos(!verTodos)}>{verTodos ? 'Ver menos' : 'Ver más comentarios'}</button>
         )}
       </div>
-      <p className="nota">Comunidad de ejemplo: usuarios y comentarios ficticios generados con IA.</p>
+      {t.nota && <p className="nota">{t.nota}</p>}
     </section>
   )
 }

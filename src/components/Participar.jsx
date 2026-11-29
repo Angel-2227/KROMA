@@ -1,30 +1,28 @@
 import { MapPin, Brush, Palette, Package, Smile, StickyNote } from 'lucide-react'
-import { config } from '../data/config'
+import { useContenido } from '../contenido/ContenidoContext'
 import { Flor } from './Decor'
 
-const pasos = [
-  [MapPin, 'Llega a la calle', 'Te avisamos el punto exacto por Instagram.'],
-  [Brush, 'Elige tu espacio', 'Una parte de la pared es tuya.'],
-  [Palette, 'Crea a tu manera', 'Sin talleres ni temática obligatoria.'],
-  [Package, 'Materiales incluidos', 'Kroma pone todo lo que necesitas.'],
-  [Smile, 'Sin experiencia', 'No necesitas saber pintar.'],
-  [StickyNote, 'Pega tu sticker', 'Deja tu marca en la calle.'],
-]
+const ICONOS = [MapPin, Brush, Palette, Package, Smile, StickyNote]
 const tintes = ['#F8DCE8', '#D6EFFA', '#EAF1C4', '#FBE3C4']
 
 export default function Participar() {
-  const e = config.evento
+  const { c } = useContenido()
+  const t = c.textos.participar
+  const e = c.config.evento
   return (
     <section className="seccion participar" id="participar" aria-labelledby="t-participar">
       <div className="part-izq">
-        <h2 id="t-participar" className="titulo-bloque">Cómo participar</h2>
+        <h2 id="t-participar" className="titulo-bloque">{t.titulo}</h2>
         <ul className="part-lista">
-          {pasos.map(([Icono, t, d]) => (
-            <li key={t}>
-              <span className="icono-circulo"><Icono size={20} strokeWidth={2.2} /></span>
-              <div><strong>{t}</strong><span>{d}</span></div>
-            </li>
-          ))}
+          {t.pasos.map((p, i) => {
+            const Icono = ICONOS[i % ICONOS.length]
+            return (
+              <li key={`${p.titulo}-${i}`}>
+                <span className="icono-circulo"><Icono size={20} strokeWidth={2.2} /></span>
+                <div><strong>{p.titulo}</strong><span>{p.detalle}</span></div>
+              </li>
+            )
+          })}
         </ul>
         <dl className="part-datos">
           <div><dt>Fecha</dt><dd>{e.fecha}</dd></div>
@@ -34,10 +32,10 @@ export default function Participar() {
         </dl>
       </div>
       <div className="part-der">
-        <h2 className="titulo-bloque rosa">Metas del evento</h2>
+        <h2 className="titulo-bloque rosa">{t.tituloMetas}</h2>
         <div className="metas">
-          {config.metas.map((m, i) => (
-            <div className="meta" key={m.etiqueta} style={{ background: tintes[i % tintes.length] }}>
+          {c.config.metas.map((m, i) => (
+            <div className="meta" key={`${m.etiqueta}-${i}`} style={{ background: tintes[i % tintes.length] }}>
               <b>{m.valor}</b>
               <span>{m.etiqueta}</span>
             </div>
