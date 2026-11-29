@@ -75,7 +75,7 @@ function PanelCompleto({ c, up, sesion, tab, setTab, barra }) {
 }
 
 function AdminInterno() {
-  const { c, up, deshacer, rehacer, reemplazar, nHistorial, setAdminMontado, setEditando, sel, setSel } = useContenido()
+  const { c, up, deshacer, rehacer, reemplazar, nHistorial, setAdminMontado, setEditando, sel, setSel, abrirIG } = useContenido()
   const [sesion, setSesion] = useState(undefined)
   const [modo, setModo] = useState('editor') // editor | vista | panel
   const [tab, setTab] = useState('secciones')
@@ -188,7 +188,7 @@ function AdminInterno() {
         {modo === 'editor' ? (
           <>
             <button type="button" className="adm-btn adm-btn-suave" onClick={() => setSel({ tipo: 'seccion', forma: 'datos' })} title="Fecha, hora, lugar, Instagram y metas"><CalendarDays size={16} /><span>Datos</span></button>
-            <button type="button" className="adm-btn adm-btn-suave" onClick={() => setSel({ tipo: 'seccion', forma: 'instagram' })} title="Ventana de Instagram y contexto de la IA"><MessageCircle size={16} /><span>Instagram</span></button>
+            <button type="button" className="adm-btn adm-btn-suave" onClick={() => { setSel(null); abrirIG('perfil') }} title="Editar la cuenta de Instagram y la IA"><MessageCircle size={16} /><span>Instagram</span></button>
             <button type="button" className="adm-btn adm-btn-suave" onClick={() => setModo('vista')}><Eye size={16} /><span>Vista</span></button>
             <button type="button" className="adm-btn adm-btn-suave" onClick={() => setModo('panel')}><LayoutList size={16} /><span>Panel</span></button>
           </>

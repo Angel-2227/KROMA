@@ -42,44 +42,6 @@ function FormaEstilo({ k }) {
   )
 }
 
-function FormaInstagram() {
-  const { c, up, abrirIG } = useContenido()
-  const d = c.instagram || {}
-  const set = (k, v) => up(['instagram', k], v)
-  const posts = d.posts || []
-  const ctx = c.ia?.contexto || ''
-  const cargar = async (ev) => {
-    const f = ev.target.files?.[0]; ev.target.value = ''
-    if (f) up(['ia', 'contexto'], `${ctx ? `${ctx}\n\n` : ''}${await f.text()}`.slice(0, 12000))
-  }
-  return (
-    <>
-      <Casilla etiqueta="Abrir esta ventana al tocar los botones de Instagram" valor={d.popup !== false} onChange={(v) => set('popup', v)} />
-      <button type="button" className="adm-btn adm-btn-suave" onClick={() => abrirIG('perfil')}>Ver la ventana</button>
-      <Medio etiqueta="Foto de perfil" valor={d.avatar} onChange={(v) => set('avatar', v)} aceptar="image/*" />
-      <Texto etiqueta="Nombre" valor={d.nombre} onChange={(v) => set('nombre', v)} />
-      <Texto area etiqueta="Biografía" valor={d.bio} onChange={(v) => set('bio', v)} />
-      <Texto etiqueta="Publicaciones" valor={d.publicaciones} onChange={(v) => set('publicaciones', v)} />
-      <Texto etiqueta="Seguidores" valor={d.seguidores} onChange={(v) => set('seguidores', v)} />
-      <Texto etiqueta="Seguidos" valor={d.siguiendo} onChange={(v) => set('siguiendo', v)} />
-      <strong>Publicaciones (cuadrícula)</strong>
-      {posts.map((p, i) => (
-        <div key={p.id || i}>
-          <Medio etiqueta={`Publicación ${i + 1}`} valor={p.media} onChange={(v) => up(['instagram', 'posts', i, 'media'], v)} />
-          <button type="button" className="adm-btn adm-btn-suave" onClick={() => set('posts', posts.filter((_, j) => j !== i))}>Quitar</button>
-        </div>
-      ))}
-      <button type="button" className="adm-btn adm-btn-suave" onClick={() => set('posts', [...posts, { id: Math.random().toString(36).slice(2, 8), media: null }])}>Añadir publicación</button>
-      <strong>Chat con IA</strong>
-      <Texto area etiqueta="Mensaje de bienvenida" valor={d.bienvenida} onChange={(v) => set('bienvenida', v)} />
-      <Texto area etiqueta="Preguntas sugeridas (una por línea)" valor={(d.sugerencias || []).join('\n')} onChange={(v) => set('sugerencias', v.split('\n'))} />
-      <Texto area etiqueta="Información del evento para la IA" valor={ctx} onChange={(v) => up(['ia', 'contexto'], v.slice(0, 12000))} ayuda="Escribe o pega todo lo que la IA debe saber: fecha, lugar, reglas, materiales, horarios, preguntas frecuentes. Solo responderá con esto. Recuerda Publicar para que se aplique." />
-      <label className="adm-campo"><span>O carga un archivo de texto (.txt, .md, .csv)</span><input type="file" accept=".txt,.md,.csv,.json,text/*" onChange={cargar} /></label>
-      <small>{ctx.length} / 12000 caracteres</small>
-    </>
-  )
-}
-
 function FormaEvento({ it, set }) {
   return (
     <>
@@ -151,9 +113,6 @@ export default function Inspector() {
   if (sel.forma === 'estilo') {
     titulo = `Colores: ${sel.nombre || 'sección'}`
     cuerpo = <FormaEstilo k={sel.k} />
-  } else if (sel.forma === 'instagram') {
-    titulo = 'Ventana de Instagram y chat con IA'
-    cuerpo = <FormaInstagram />
   } else if (sel.tipo === 'texto') {
     titulo = 'Texto: tamaño y ancho'
     cuerpo = <AjustesTexto r={sel.r} />
