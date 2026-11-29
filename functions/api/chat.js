@@ -29,7 +29,7 @@ ${contexto || '(sin información adicional)'}`
   try {
     const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${env.GROQ_API_KEY}` },
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${env.GROQ_API_KEY}`, 'User-Agent': 'kroma-landing/1.0' },
       body: JSON.stringify({
         model: env.GROQ_MODEL || 'openai/gpt-oss-20b',
         messages: [{ role: 'system', content: sistema }, ...msgs],
@@ -38,7 +38,10 @@ ${contexto || '(sin información adicional)'}`
         reasoning_effort: 'low',
       }),
     })
-    if (!r.ok) throw new Error(`Groq ${r.status}`)
+    if (!r.ok) {
+      const detalle = (await r.text().catch(() => '')).replace(/\s+/g, ' ').slice(0, 200)
+      throw new Error(`Groq ${r.status}: ${detalle}`)
+    }
     const data = await r.json()
     const respuesta = String(data.choices?.[0]?.message?.content || '').trim().slice(0, 700)
     if (!respuesta) throw new Error('Respuesta vacía')

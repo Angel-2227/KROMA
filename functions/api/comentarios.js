@@ -27,7 +27,7 @@ export async function onRequestGet({ env }) {
   try {
     const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${env.GROQ_API_KEY}` },
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${env.GROQ_API_KEY}`, 'User-Agent': 'kroma-landing/1.0' },
       body: JSON.stringify({
         model: env.GROQ_MODEL || 'openai/gpt-oss-20b',
         messages: [
@@ -40,7 +40,10 @@ export async function onRequestGet({ env }) {
         response_format: { type: 'json_object' },
       }),
     })
-    if (!r.ok) throw new Error(`Groq ${r.status}`)
+    if (!r.ok) {
+      const detalle = (await r.text().catch(() => '')).replace(/\s+/g, ' ').slice(0, 200)
+      throw new Error(`Groq ${r.status}: ${detalle}`)
+    }
     const data = await r.json()
     const parsed = extraerJson(data.choices?.[0]?.message?.content || '')
     const lista = (parsed?.comentarios || [])
