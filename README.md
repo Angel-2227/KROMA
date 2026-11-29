@@ -58,3 +58,8 @@ Al entrar (tres toques al logo del pie + login) la página se abre en modo edici
 - Elementos (eventos, productos, videos, pasos, metas): al pasar el cursor aparece una barra para mover, duplicar, abrir opciones o eliminar; «Añadir» crea uno nuevo.
 - Secciones: la barra de arriba a la derecha de cada una sube, baja, oculta, añade una sección libre debajo o abre sus ajustes.
 - Barra superior: deshacer/rehacer (Ctrl+Z / Ctrl+Mayús+Z), Datos (fecha, hora, lugar, Instagram, metas), Vista, Panel (el panel de listas anterior), Anterior (versión publicada previa) y Publicar (Ctrl+S).
+
+### Encuadre y tamaños (editor)
+- **Foto / video:** arrastra la esquina azul para cambiar el tamaño del marco. «Encuadrar» permite arrastrar la imagen, hacer zoom (rueda, pellizco o deslizador) y elegir «Completa» o «Rellenar» sin cambiar el tamaño del marco. En videos de YouTube/Drive el zoom y movimiento funcionan, pero el reproductor interno no se puede recortar con precisión.
+- **Texto:** haz clic en él y en el panel lateral ajusta tamaño, ancho máximo y alineación.
+- **Publicación:** los visitantes ven los cambios al recargar o en ≤15 s sin recargar. Cloudflare KV puede tardar hasta ~30–60 s en propagarse a otras regiones.

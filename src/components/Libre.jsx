@@ -2,6 +2,7 @@ import Foto from './Foto'
 import { seguro, esExterno } from '../contenido/util'
 import { useContenido } from '../contenido/ContenidoContext'
 import { E } from '../editor/E'
+import Marco from '../editor/Marco'
 
 // Sección libre creada desde el panel: título, texto, imagen/video y un botón.
 export default function Libre({ s, idx }) {
@@ -21,9 +22,9 @@ export default function Libre({ s, idx }) {
         )}
       </div>
       {(s.media || editando) && (
-        <div className="libre-media">
+        <Marco className="libre-media" r={R('media')}>
           <Foto r={R('media')} src={s.media} alt={s.titulo} />
-        </div>
+        </Marco>
       )}
     </section>
   )

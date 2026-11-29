@@ -2,6 +2,7 @@ import { Megaphone, Users, Palette, MapPin, Sparkles } from 'lucide-react'
 import { useContenido } from '../contenido/ContenidoContext'
 import Foto from './Foto'
 import { E } from '../editor/E'
+import Marco from '../editor/Marco'
 import { BarraItem, BotonAgregar } from '../editor/Controles'
 import { EscenaStickers, Flor } from './Decor'
 
@@ -13,11 +14,11 @@ export default function Nosotros() {
   const T = (k) => ['textos', 'nosotros', k]
   return (
     <section className="seccion tarjeta-nosotros" id="nosotros" aria-labelledby="t-nosotros">
-      <div className="nos-foto">
+      <Marco className="nos-foto" r={['config', 'imagenes', 'nosotros']}>
         <Foto r={['config', 'imagenes', 'nosotros']} src={c.config.imagenes?.nosotros} alt="Equipo y trazos de Kroma">
           <EscenaStickers />
         </Foto>
-      </div>
+      </Marco>
       <div className="nos-texto">
         <E as="h2" id="t-nosotros" className="titulo-bloque" r={T('titulo')} />
         <E as="p" className="nos-sub" r={T('subtitulo')} />

@@ -3,6 +3,7 @@ import { useContenido } from '../contenido/ContenidoContext'
 import { seguro } from '../contenido/util'
 import Foto from './Foto'
 import { E } from '../editor/E'
+import Marco from '../editor/Marco'
 import { EscenaPared, Flor, Asterisco, Garabato, IconoInstagram } from './Decor'
 
 export default function Hero() {
@@ -43,11 +44,11 @@ export default function Hero() {
       </div>
 
       <motion.div className="hero-visual" variants={arco} initial="hidden" animate="visible">
-        <div className="hero-arco">
+        <Marco className="hero-arco" r={['config', 'imagenes', 'hero']}>
           <Foto r={['config', 'imagenes', 'hero']} src={c.config.imagenes?.hero} alt="Pared intervenida por la comunidad" className="hero-foto">
             <EscenaPared />
           </Foto>
-        </div>
+        </Marco>
         <div className="hero-sello" aria-hidden={editando ? undefined : 'true'}><E r={T('sello')} /></div>
         <Garabato color="#CA2F79" className="deco hero-garabato" />
       </motion.div>

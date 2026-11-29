@@ -3,10 +3,14 @@ import { DEFAULTS } from './defaults'
 import { fusionar, setIn } from './util'
 
 const Ctx = createContext(null)
+const CACHE = 'kroma_contenido_v1'
+// Muestra al instante lo último que se vio (sin parpadeo) y se refresca desde el servidor.
+const inicial = () => { try { const t = JSON.parse(localStorage.getItem(CACHE)); return t && typeof t === 'object' ? fusionar(DEFAULTS, t) : DEFAULTS } catch { return DEFAULTS } }
 
 export function ContenidoProvider({ children }) {
-  const [c, setC] = useState(DEFAULTS)
-  const cRef = useRef(DEFAULTS)
+  const [c, setC] = useState(inicial)
+  const cRef = useRef(c)
+  const edRef = useRef(false)
   const pasado = useRef([])
   const futuro = useRef([])
   const [nHistorial, setNHistorial] = useState({ atras: 0, adelante: 0 })
@@ -14,6 +18,7 @@ export function ContenidoProvider({ children }) {
   const [adminMontado, setAdminMontado] = useState(false)
   const [editando, setEditando] = useState(false) // modo editor visual activo
   const [sel, setSel] = useState(null) // elemento abierto en el inspector
+  edRef.current = editando
 
   const poner = (n) => { cRef.current = n; setC(n) }
   const marcar = () => setNHistorial({ atras: pasado.current.length, adelante: futuro.current.length })
@@ -46,15 +51,28 @@ export function ContenidoProvider({ children }) {
   // Reemplaza todo el contenido sin historial (al restaurar una versión).
   const reemplazar = (n) => { pasado.current = []; futuro.current = []; poner(n); marcar() }
 
+  // Trae el contenido publicado al abrir, al volver a la pestaña y cada 15 s: una publicación llega sin recargar.
   useEffect(() => {
-    fetch('/api/contenido', { cache: 'no-store' })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
-        if (pasado.current.length) return // ya se editó algo: no pisarlo
-        if (d && typeof d === 'object' && Object.keys(d).length) poner(fusionar(DEFAULTS, d))
-      })
-      .catch(() => {})
-      .finally(() => setCargado(true))
+    let ultimo = ''
+    const traer = (primera) =>
+      fetch('/api/contenido', { cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (!d || typeof d !== 'object' || !Object.keys(d).length) return
+          const txt = JSON.stringify(d)
+          if (txt === ultimo) return
+          ultimo = txt
+          try { localStorage.setItem(CACHE, txt) } catch {}
+          if (pasado.current.length || edRef.current) return // se está editando: no pisarlo
+          poner(fusionar(DEFAULTS, d))
+        })
+        .catch(() => {})
+        .finally(() => primera && setCargado(true))
+    traer(true)
+    const ciclo = () => document.visibilityState === 'visible' && traer(false)
+    const t = setInterval(ciclo, 15000)
+    document.addEventListener('visibilitychange', ciclo)
+    return () => { clearInterval(t); document.removeEventListener('visibilitychange', ciclo) }
   }, [])
 
   const valor = { c, up, deshacer, rehacer, reemplazar, nHistorial, cargado, adminMontado, setAdminMontado, editando, setEditando, sel, setSel }

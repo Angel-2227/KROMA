@@ -1,13 +1,30 @@
+import { useLayoutEffect, useRef } from 'react'
+import { claveV } from './Marco'
 import { useContenido } from '../contenido/ContenidoContext'
 import { getIn } from '../contenido/util'
 
 // Texto del contenido. En modo editor se edita directamente sobre la página
 // y se guarda al salir del campo; fuera del editor es un texto normal.
 export function E({ r, as: Tag = 'span', multi = false, ph = 'Escribe aquí', className, ...resto }) {
-  const { c, up, editando } = useContenido()
+  const { c, up, editando, setSel } = useContenido()
   const valor = getIn(c, r)
   const texto = valor == null ? '' : String(valor)
-  if (!editando) return <Tag className={className} {...resto}>{texto}</Tag>
+  const suelto = typeof r[r.length - 1] !== 'number'
+  const vt = suelto ? getIn(c, claveV(r)) : null
+  const ref = useRef(null)
+  // «s» es un multiplicador del tamaño original, así sigue siendo responsivo en celular.
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return undefined
+    const ap = () => { el.style.fontSize = ''; if (vt?.s && vt.s !== 1) el.style.fontSize = `${parseFloat(getComputedStyle(el).fontSize) * vt.s}px` }
+    ap()
+    window.addEventListener('resize', ap)
+    return () => window.removeEventListener('resize', ap)
+  }, [vt?.s, texto, editando])
+  const { style: estiloProp, ...otros } = resto
+  const estiloV = vt ? { ...(vt.w ? { display: 'block', maxWidth: vt.w, width: '100%', ...(vt.a === 'center' ? { marginInline: 'auto' } : vt.a === 'right' ? { marginLeft: 'auto' } : {}) } : {}), ...(vt.a ? { textAlign: vt.a } : {}) } : {}
+  resto = otros
+  if (!editando) return <Tag ref={ref} className={className} {...resto} style={{ ...estiloProp, ...estiloV }}>{texto}</Tag>
 
   const guardar = (e) => {
     // textContent: innerText devolvería el MAYÚSCULAS que aplica el CSS en los títulos
@@ -28,6 +45,8 @@ export function E({ r, as: Tag = 'span', multi = false, ph = 'Escribe aquí', cl
   return (
     <Tag
       key={texto}
+      ref={ref}
+      onFocus={() => suelto && setSel({ tipo: 'texto', r })}
       className={className}
       {...resto}
       data-ed=""
@@ -36,7 +55,7 @@ export function E({ r, as: Tag = 'span', multi = false, ph = 'Escribe aquí', cl
       suppressContentEditableWarning
       spellCheck
       role="textbox"
-      style={multi ? { whiteSpace: 'pre-line', ...(resto.style || {}) } : resto.style}
+      style={{ ...(multi ? { whiteSpace: 'pre-line' } : {}), ...estiloProp, ...estiloV }}
       onBlur={guardar}
       onKeyDown={teclas}
       onKeyUp={(e) => e.stopPropagation()}

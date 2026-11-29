@@ -2,10 +2,30 @@ import { useEffect } from 'react'
 import { X } from 'lucide-react'
 import { useContenido } from '../contenido/ContenidoContext'
 import { getIn } from '../contenido/util'
+import { claveV } from '../editor/Marco'
 import { Texto, Selector, Casilla, Medio } from './campos'
 import { Comentarios, Datos, COLORES, FONDOS } from './pestanas'
 
 const TIPOS_DIBUJO = [['cuaderno', 'Cuaderno'], ['stickers', 'Stickers'], ['otro', 'Stickers (genérico)']]
+
+function AjustesTexto({ r }) {
+  const { c, up } = useContenido()
+  const k = claveV(r)
+  const v = getIn(c, k) || {}
+  const poner = (p) => { const n = { ...v, ...p }; Object.keys(n).forEach((x) => (n[x] == null || n[x] === '') && delete n[x]); up(k, Object.keys(n).length ? n : undefined) }
+  return (
+    <>
+      <label className="adm-campo"><span>Tamaño del texto: {Math.round((v.s || 1) * 100)}%</span>
+        <input type="range" min="0.4" max="3" step="0.05" value={v.s || 1} onChange={(e) => poner({ s: +e.target.value === 1 ? null : +e.target.value })} /></label>
+      <label className="adm-campo"><span>Ancho máximo: {v.w ? `${v.w}px` : 'automático'}</span>
+        <input type="range" min="0" max="1200" step="10" value={v.w || 0} onChange={(e) => poner({ w: +e.target.value || null })} /></label>
+      <div className="adm-campo"><span>Alineación</span>
+        <div className="adm-fila">{[['left', 'Izquierda'], ['center', 'Centro'], ['right', 'Derecha']].map(([a, t]) => (
+          <button key={a} type="button" className={`adm-btn ${v.a === a ? 'adm-primario' : 'adm-btn-suave'}`} onClick={() => poner({ a: v.a === a ? null : a })}>{t}</button>))}</div></div>
+      <button type="button" className="adm-btn adm-btn-suave" onClick={() => up(k, undefined)}>Restablecer texto</button>
+    </>
+  )
+}
 
 function FormaEvento({ it, set }) {
   return (
@@ -71,7 +91,10 @@ export default function Inspector() {
 
   let titulo = ''
   let cuerpo = null
-  if (sel.tipo === 'medio') {
+  if (sel.tipo === 'texto') {
+    titulo = 'Texto: tamaño y ancho'
+    cuerpo = <AjustesTexto r={sel.r} />
+  } else if (sel.tipo === 'medio') {
     titulo = sel.etiqueta || 'Foto o video'
     cuerpo = <Medio etiqueta="Enlace" valor={getIn(c, sel.r)} onChange={(v) => up(sel.r, v)} aceptar={sel.aceptar} />
   } else if (sel.tipo === 'item') {

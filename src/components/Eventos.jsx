@@ -5,6 +5,7 @@ import { seguro, esExterno } from '../contenido/util'
 import Foto from './Foto'
 import { Flor, Asterisco } from './Decor'
 import { E } from '../editor/E'
+import Marco from '../editor/Marco'
 import { BarraItem, BotonAgregar } from '../editor/Controles'
 
 const tinte = { magenta: '#F29BC0', cian: '#8FD4F2', lima: '#D9E68F' }
@@ -18,7 +19,7 @@ function Tarjeta({ e, instagram, lista, i, editando }) {
       <E as="p" className="ev-cat" r={R('categoria')} ph="Categoría" />
       <E as="h3" r={R('titulo')} ph="Título" />
       <E as="p" className="ev-sub" r={R('subtitulo')} ph="Descripción" />
-      <div className="ev-portada" style={{ background: tinte[e.color] || tinte.magenta }}>
+      <Marco className="ev-portada" r={R('imagen')} style={{ background: tinte[e.color] || tinte.magenta }}>
         <Foto r={R('imagen')} src={e.imagen} alt={e.titulo} className="ev-img">
           <Flor color="rgba(255,255,255,.65)" className="ev-flor" />
           <Asterisco color="#0F0F0F" className="ev-asterisco" />
@@ -27,7 +28,7 @@ function Tarjeta({ e, instagram, lista, i, editando }) {
         <a className="ev-flecha" href={href} aria-label={`${e.titulo}: ver más`} {...(esExterno(href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
           <ArrowUpRight size={20} />
         </a>
-      </div>
+      </Marco>
     </article>
   )
 }

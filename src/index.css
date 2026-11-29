@@ -325,3 +325,7 @@ section[id] { scroll-margin-top: 16px; }
 @media (min-width: 760px) { .libre { grid-template-columns: 1fr 1fr; } }
 .pie-logo { background: none; border: 0; padding: 0; cursor: default; user-select: none; -webkit-tap-highlight-color: transparent; line-height: 0; }
 .pie-logo img { height: 32px; width: auto; pointer-events: none; }
+
+/* Encuadre de fotos y videos (valores guardados por el editor) */
+.marco-v img, .marco-v video, .marco-v iframe { object-fit: var(--fit, cover); transform: translate(var(--x, 0%), var(--y, 0%)) scale(var(--z, 1)); transform-origin: center; }
+.marco-v { overflow: hidden; }

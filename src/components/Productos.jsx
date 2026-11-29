@@ -2,6 +2,7 @@ import { useContenido } from '../contenido/ContenidoContext'
 import Foto from './Foto'
 import { CuadernoArte, PackStickers, Asterisco } from './Decor'
 import { E } from '../editor/E'
+import Marco from '../editor/Marco'
 import { BarraItem, BotonAgregar } from '../editor/Controles'
 
 export default function Productos() {
@@ -16,11 +17,11 @@ export default function Productos() {
         {c.productos.map((p, i) => (
           <article className="prod-card" key={`${p.id || i}`} data-item>
             <BarraItem lista={['productos']} i={i} forma="producto" />
-            <div className="prod-arte">
+            <Marco className="prod-arte" r={['productos', i, 'imagen']}>
               <Foto r={['productos', i, 'imagen']} aceptar="image/*" src={p.imagen} alt={p.nombre} className="prod-img">
                 {p.tipo === 'cuaderno' ? <CuadernoArte /> : <PackStickers />}
               </Foto>
-            </div>
+            </Marco>
             <E as="h3" r={['productos', i, 'nombre']} ph="Nombre" />
             <E as="p" r={['productos', i, 'detalle']} ph="Descripción" />
           </article>

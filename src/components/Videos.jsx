@@ -2,6 +2,7 @@ import { Play } from 'lucide-react'
 import { useContenido } from '../contenido/ContenidoContext'
 import { esVideo, medioSeguro, idYoutube, idDrive } from '../contenido/util'
 import { E } from '../editor/E'
+import Marco from '../editor/Marco'
 import { BarraItem, BotonAgregar } from '../editor/Controles'
 
 const fondos = { magenta: '#F29BC0', cian: '#8FD4F2', lima: '#D9E68F' }
@@ -45,9 +46,9 @@ export default function Videos() {
         {c.videos.map((v, i) => (
           <figure className="vid-card" key={`${v.id || i}`} data-item>
             <BarraItem lista={['videos']} i={i} forma="video" />
-            <div className="vid-marco" style={{ background: fondos[v.color] || fondos.magenta }}>
+            <Marco className="vid-marco" r={['videos', i, 'src']} style={{ background: fondos[v.color] || fondos.magenta }}>
               <Reproductor v={v} />
-            </div>
+            </Marco>
             <figcaption>
               <E as="strong" r={['videos', i, 'titulo']} ph="Título" />
               <E r={['videos', i, 'detalle']} ph="Descripción" />
